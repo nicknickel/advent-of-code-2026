@@ -53,12 +53,11 @@ func main() {
 						}
 						distance := realIndex - baseTreeIndex
 						searchRow := distance + i
-						if searchRow > maxRows { // not possible to build square
+						if searchRow > maxRows { // Out of bounds; too far down
 							break
 						}
 
 						if mapSlices[searchRow][baseTreeIndex] == "#" && mapSlices[searchRow][realIndex] == "#" {
-							fmt.Printf("top row: %v, first tree: %v, second tree: %v, bottom row: %v\n", i, baseTreeIndex, realIndex, searchRow)
 							squares++
 						}
 
@@ -67,6 +66,7 @@ func main() {
 			}
 		}
 	}
-	fmt.Println(squares)
+	fmt.Printf("%v Squares without rotating\n", squares)
+	fmt.Printf("%v Squares with rotating\n", squares)
 
 }
